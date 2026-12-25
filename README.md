@@ -1,5 +1,121 @@
 # SkillVouch
 
-Commit-pinned registry, full-tree security auditor, and Domain Packs for AI Agent Skills (`SKILL.md`).
-uv run vouch audit path/to/skill
-uv run vouch audit-registry
+[![CI Audit Gate](https://github.com/skillvouch/skillvouch/actions/workflows/pr-audit.yml/badge.svg)]([https://github.com/skillvouch/skillvouch/actions/workflows/pr-audit.yml](https://github.com/skillvouch/skillvouch/actions/workflows/pr-audit.yml))
+[![Verified Skills](https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/skillvouch/skillvouch/main/registry/badges/skills.json)](AUDIT_REPORT.md)
+[![Domain Packs](https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/skillvouch/skillvouch/main/registry/badges/packs.json)](AUDIT_REPORT.md)
+[![Avg Tokens](https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/skillvouch/skillvouch/main/registry/badges/avg-tokens.json)](AUDIT_REPORT.md)
+[![License: Apache-2.0](https://img.shields.io/badge/License-Apache_2.0-lightgrey.svg)](LICENSE)
+
+**Commit-pinned registry, full-tree security auditor, and collision-tested Domain Packs for AI Agent Skills (`SKILL.md`).**
+
+Think of SkillVouch as **Homebrew Core plus a security lockfile** for coding agents (Claude Code, Gemini CLI, Cursor, Codex, and `.agents/skills/`).
+
+---
+
+## Why SkillVouch Exists
+
+Public `SKILL.md` repositories now number in the millions, but installing them safely is still broken in three ways:
+
+1. **Supply-chain attacks bypass text scanners:** Markdown-only checks miss malicious setup scripts, bundled `node_modules`, and obfuscated `eval` payloads hidden inside a skill folder.
+2. **Floating installs break trust:** Most installers pull straight from a mutable `main` branch. An author or attacker can silently change code after you install it.
+3. **Prompt collisions and context bloat:** Installing 10 to 15 unrelated skills wastes permanent session tokens and causes vague trigger descriptions to hijack the wrong tasks.
+
+SkillVouch fixes this by locking every skill to an immutable Git `commit_sha` + `tree_sha256`, scanning the full directory tree before install, and verifying curated **Domain Packs** together so sibling skills do not conflict.
+
+---
+
+## How It Works
+
+```mermaid
+flowchart LR
+    PR([Contributor PR: pointer YAML]) --> CI[GitHub Actions Audit Gate]
+    UP([Upstream GitHub Repo @ commit_sha]) --> CI
+    CI --> C1[1. Commit-SHA & Tree Hash Check]
+    CI --> C2[2. Full-Tree Security Scan]
+    CI --> C3[3. Pack Collision & Token Cap Check]
+    C1 & C2 & C3 --> GATE{All Checks Pass?}
+    GATE -- No --> PR
+    GATE -- Yes --> REG[(Pointer-Only Registry)]
+    REG --> WEB([Web Explorer & Live Stats])
+    REG --> CLI[Local vouch CLI via uvx]
+    CLI --> LOCK[Verify tree_sha256 + skillvouch.lock]
+    LOCK --> AGENTS([Claude / Gemini / Cursor / Codex])
+```
+
+---
+
+## How to Use SkillVouch
+
+Requires Python 3.11+ with [`uv`](https://docs.astral.sh/uv/) installed.
+
+### 1. Audit any local skill folder (before you trust it)
+Checks for bundled `node_modules`, binaries, `eval`/`runInThisContext`, `curl | sh` pipes, untrusted hosts, frontmatter validity, and exact token cost:
+```bash
+uvx skillvouch audit path/to/your-skill
+```
+
+### 2. Install a verified Domain Pack (one command)
+Installs every pinned skill in the pack, verifies each `tree_sha256` locally, and records exact versions in `skillvouch.lock`:
+```bash
+uvx skillvouch install pack/visual-engineering --agent agents
+```
+Supported `--agent` targets: `claude`, `gemini`, `cursor`, `codex`, or `agents` (`~/.agents/skills`).
+
+### 3. Install a single pinned skill
+```bash
+uvx skillvouch install visual/excalidraw-diagram --agent gemini
+```
+
+### 4. Browse the Web Catalog
+Search verified skills and copy install commands at **[skillvouch.github.io/skillvouch](https://skillvouch.github.io/skillvouch/)**.
+
+---
+
+## Verified Domain Packs & Live Stats
+
+<!-- SKILLVOUCH:TABLE:START -->
+_Auto-updated: **2026-12-25 06:55 UTC** | **2** verified skills | **1** domain packs | **74** avg tokens/skill ([Full Audit Report](AUDIT_REPORT.md))_
+
+### `pack/visual-engineering` (Visual Storytelling and Technical Diagramming)
+Install full pack: `uvx skillvouch install pack/visual-engineering --agent agents` | Pack token budget: **149 / 1500**
+
+| Skill ID | Upstream Repo | Pinned SHA | Tokens | License | Install |
+| :--- | :--- | :--- | ---: | :--- | :--- |
+| `visual/excalidraw-diagram` | [https://github.com/coleam00/excalidraw-diagram-skill](https://github.com/coleam00/excalidraw-diagram-skill) | `8646fcc9f7` | 38 | MIT | `uvx skillvouch install visual/excalidraw-diagram` |
+| `visual/visual-explainer` | [https://github.com/nicobailon/visual-explainer](https://github.com/nicobailon/visual-explainer) | `916b21212e` | 111 | MIT | `uvx skillvouch install visual/visual-explainer` |
+<!-- SKILLVOUCH:TABLE:END -->
+
+---
+
+## How to Submit a Skill (Contributors)
+
+SkillVouch is a **pointer-only registry**. Original authors keep 100% ownership, attribution, and GitHub stars.
+
+1. Fork and clone this repository, then run `vouch pin` on a public GitHub skill repo with an open-source license:
+   ```bash
+   uv sync
+   uv run vouch pin https://github.com/<owner>/<repo> \
+     --id <category>/<skill-name> \
+     --pack <pack-name> \
+     --path "." \
+     --out registry/skills/<category>/<skill-name>.yaml
+   ```
+2. Add the new skill ID to its pack file under `registry/packs/<pack-name>.yaml`.
+3. Refresh the auto-generated stats and verify everything passes locally:
+   ```bash
+   uv run python scripts/update_docs.py
+   uv run vouch audit-registry
+   ```
+4. Open a Pull Request. The `audit` GitHub Action automatically verifies your pin, hash, security scan, and pack collision rules.
+
+---
+
+## Ownership, Trademarks & Removal Policy
+
+- **Metadata only:** SkillVouch stores factual metadata pointers (`repo`, `commit_sha`, `tree_sha256`, `license`, and token counts). It does not copy, mirror, or redistribute third-party skill code.
+- **No affiliation:** All indexed skills, repository names, and trademarks belong to their respective authors and organizations. Listing a repository does not imply endorsement.
+- **Author opt-out:** If you own an upstream repository listed here and want your pointer removed, open a [GitHub Issue](https://github.com/skillvouch/skillvouch/issues) with the skill ID and we will remove it promptly.
+
+## License
+
+Apache-2.0 (applies to the SkillVouch CLI, workflows, and registry tooling). Indexed upstream skills retain their original licenses.

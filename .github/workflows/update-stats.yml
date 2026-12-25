@@ -1,0 +1,30 @@
+name: Auto-Update Registry Stats & Report
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "registry/skills/**"
+      - "registry/packs/**"
+  schedule:
+    - cron: "30 6 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  update-docs:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v5
+      - run: uv sync
+      - run: uv run python scripts/update_docs.py
+      - uses: peter-evans/create-pull-request@v7
+        with:
+          commit-message: "chore: auto-update registry stats, badges, and audit report"
+          branch: chore/auto-update-stats
+          title: "chore: auto-update registry stats and audit report"
+          body: "Automated update of Shields.io badge JSONs, README skill table, and AUDIT_REPORT.md."
