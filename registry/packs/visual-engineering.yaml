@@ -1,0 +1,6 @@
+schema_version: 1
+id: visual-engineering
+title: Visual Storytelling and Technical Diagramming
+token_cap: 1500
+skills:
+  - visual/excalidraw-diagram
