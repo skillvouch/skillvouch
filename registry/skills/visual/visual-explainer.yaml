@@ -1,0 +1,19 @@
+schema_version: 1
+id: visual/visual-explainer
+name: visual-explainer
+source:
+  repo: https://github.com/nicobailon/visual-explainer
+  path: plugins/visual-explainer
+  commit_sha: 916b21212eac7ed002d00ef5dd12695099775521
+  tree_sha256: 3457400af53a51e3f1b9ceeac1c5e84007dcf953586bff3cf31f38e6b00e5ea9
+license: MIT
+packs:
+- visual-engineering
+agents:
+- claude
+- gemini
+- cursor
+- codex
+audit:
+  frontmatter_tokens: 111
+  status: verified
