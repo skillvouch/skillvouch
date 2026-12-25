@@ -128,7 +128,7 @@ def matches_domain(repo: dict, subpath: str, keywords: set[str]) -> bool:
 
 def find_skill_subpaths(full_name: str, branch: str) -> list[str]:
     try:
-        tree = gh_get(ff"{API_BASE}/repos/{full_name}/git/trees/{branch}?recursive=1")
+        tree = gh_get(f"{API_BASE}/repos/{full_name}/git/trees/{branch}?recursive=1")
     except Exception:
         return []
     paths: list[str] = []
@@ -151,7 +151,7 @@ def search_domain_repos(domain_cfg: dict) -> list[dict]:
             "order": "desc",
             "per_page": "30",
         })
-        url = ff"{API_BASE}/search/repositories?{params}"
+        url = f"{API_BASE}/search/repositories?{params}"
         try:
             for item in gh_get(url).get("items", []):
                 by_full_name[item["full_name"].lower()] = item
