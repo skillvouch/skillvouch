@@ -1,0 +1,31 @@
+name: Weekly Skill Discovery Bot
+
+on:
+  schedule:
+    - cron: "30 7 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  discover:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v5
+      - run: uv sync
+      - name: Discover and audit candidate skills
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          DISCOVER_MIN_STARS: "25"
+          DISCOVER_MAX_NEW: "3"
+        run: uv run python scripts/discover_skills.py
+      - uses: peter-evans/create-pull-request@v7
+        with:
+          commit-message: "feat: discovered community skills (draft)"
+          branch: bot/discover-skills
+          title: "feat: weekly discovered skills (review before merge)"
+          body: "Automated discovery of licensed GitHub repos with `SKILL.md` (25+ stars) that passed SkillVouch security and token checks. Review and mark Ready for Review to merge."
+          draft: true

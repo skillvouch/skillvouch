@@ -1,0 +1,29 @@
+name: Onboard Skill from Issue
+
+on:
+  issues:
+    types: [opened, labeled]
+
+permissions:
+  contents: write
+  pull-requests: write
+  issues: write
+
+jobs:
+  onboard:
+    if: contains(github.event.issue.labels.*.name, 'skill-submission')
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v5
+      - run: uv sync
+      - name: Pin and audit submitted skill
+        env:
+          ISSUE_BODY: ${{ github.event.issue.body }}
+        run: uv run python scripts/onboard_issue.py
+      - uses: peter-evans/create-pull-request@v7
+        with:
+          commit-message: "feat: onboard skill from issue #${{ github.event.issue.number }}"
+          branch: "bot/onboard-issue-${{ github.event.issue.number }}"
+          title: "feat: onboard skill from issue #${{ github.event.issue.number }}"
+          body: "Automated onboarding PR generated from #${{ github.event.issue.number }}.\n\nCloses #${{ github.event.issue.number }}"
