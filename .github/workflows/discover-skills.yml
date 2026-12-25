@@ -1,31 +1,70 @@
-name: Weekly Skill Discovery Bot
+name: Domain Skill Discovery Bot
 
 on:
   schedule:
     - cron: "30 7 * * 1"
   workflow_dispatch:
+    inputs:
+      domain:
+        description: "Domain pack to discover skills for"
+        required: true
+        type: choice
+        default: data-engineering
+        options:
+          - visual-engineering
+          - data-engineering
+          - applied-ai
+          - agent-ops
+          - all
+      min_stars:
+        description: "Minimum GitHub stars"
+        required: false
+        default: "30"
+      max_new:
+        description: "Max new skills per domain"
+        required: false
+        default: "5"
 
 permissions:
   contents: write
   pull-requests: write
 
 jobs:
-  discover:
+  plan:
     runs-on: ubuntu-latest
+    outputs:
+      domains: ${{ steps.set.outputs.domains }}
+    steps:
+      - id: set
+        run: |
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ] && [ "${{ inputs.domain }}" != "all" ]; then
+            echo "domains=[\"${{ inputs.domain }}\"]" >> "$GITHUB_OUTPUT"
+          else
+            echo 'domains=["visual-engineering","data-engineering","applied-ai","agent-ops"]' >> "$GITHUB_OUTPUT"
+          fi
+
+  discover:
+    needs: plan
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        domain: ${{ fromJSON(needs.plan.outputs.domains) }}
     steps:
       - uses: actions/checkout@v4
       - uses: astral-sh/setup-uv@v5
       - run: uv sync
-      - name: Discover and audit candidate skills
+      - name: Discover and audit skills for ${{ matrix.domain }}
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          DISCOVER_MIN_STARS: "25"
-          DISCOVER_MAX_NEW: "3"
+          DISCOVER_DOMAIN: ${{ matrix.domain }}
+          DISCOVER_MIN_STARS: ${{ github.event.inputs.min_stars || '30' }}
+          DISCOVER_MAX_NEW: ${{ github.event.inputs.max_new || '5' }}
         run: uv run python scripts/discover_skills.py
       - uses: peter-evans/create-pull-request@v7
         with:
-          commit-message: "feat: discovered community skills (draft)"
-          branch: bot/discover-skills
-          title: "feat: weekly discovered skills (review before merge)"
-          body: "Automated discovery of licensed GitHub repos with `SKILL.md` (25+ stars) that passed SkillVouch security and token checks. Review and mark Ready for Review to merge."
+          commit-message: "feat(${{ matrix.domain }}): discovered skills (draft)"
+          branch: "bot/discover-${{ matrix.domain }}"
+          title: "feat(${{ matrix.domain }}): discovered skills (review before merge)"
+          body: "Automated star-sorted discovery for **pack/${{ matrix.domain }}**. All skills passed license, security scan, token cap, and trigger-collision checks."
           draft: true

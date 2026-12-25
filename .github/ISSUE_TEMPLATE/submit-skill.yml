@@ -25,12 +25,12 @@ body:
   - type: dropdown
     id: pack
     attributes:
-      label: Suggested Domain Pack
+      label: Domain Pack
       options:
         - visual-engineering
-        - data-lakehouse
-        - enterprise-ai-ops
-        - other (specify in notes)
+        - data-engineering
+        - applied-ai
+        - agent-ops
     validations:
       required: true
   - type: input
@@ -44,6 +44,6 @@ body:
     id: notes
     attributes:
       label: Notes / Tested Agents (Optional)
-      placeholder: Which agents did you test this on (Claude Code, Gemini CLI, Cursor, Codex)? Any setup requirements?
+      placeholder: Which agents did you test this on (Claude Code, Gemini CLI, Cursor, Codex)?
     validations:
       required: false
