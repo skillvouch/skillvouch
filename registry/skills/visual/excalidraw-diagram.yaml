@@ -3,14 +3,17 @@ id: visual/excalidraw-diagram
 name: excalidraw-diagram
 source:
   repo: https://github.com/coleam00/excalidraw-diagram-skill
-  path: "."
-  commit_sha: "8646fcc9f74f38539c6cdb4c969723336a96ddcd"
-  tree_sha256: ""
+  path: .
+  commit_sha: 8646fcc9f74f38539c6cdb4c969723336a96ddcd
+  tree_sha256: 3ab380680a4531d78824dba0056d39918dbbf1266dcfdf4a57b53d4f07f3f0ff
 license: MIT
 packs:
-  - visual-engineering
+- visual-engineering
 agents:
-  - claude
-  - gemini
-  - cursor
-  - codex
+- claude
+- gemini
+- cursor
+- codex
+audit:
+  frontmatter_tokens: 38
+  status: verified
