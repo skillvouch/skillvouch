@@ -62,7 +62,7 @@ def main() -> None:
         table_lines.append("| :--- | :--- | :--- | ---: | :--- | :--- |")
         for s in pack_skills:
             repo = s["source"]["repo"]
-            short_repo = repo.replace("[https://github.com/](https://github.com/)", "")
+            short_repo = repo.replace("https://github.com/", "")
             sha = s["source"]["commit_sha"][:10]
             tok = s.get("audit", {}).get("frontmatter_tokens", "-")
             lic = s.get("license", "N/A")

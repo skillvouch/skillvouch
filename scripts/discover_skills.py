@@ -43,7 +43,7 @@ def existing_repos() -> set[str]:
 
 def find_skill_subpath(full_name: str, branch: str) -> str | None:
     try:
-        tree = gh_get(f"[https://api.github.com/repos/](https://api.github.com/repos/){full_name}/git/trees/{branch}?recursive=1")
+        tree = gh_get(f"https://api.github.com/repos/{full_name}/git/trees/{branch}?recursive=1")
     except Exception:
         return None
     for entry in tree.get("tree", []):
@@ -57,8 +57,8 @@ def find_skill_subpath(full_name: str, branch: str) -> str | None:
 
 def main() -> None:
     known = existing_repos()
-    query = f"topic:agent-skills+stars:>={MIN_STARS}+archived:false"
-    search_url = f"[https://api.github.com/search/repositories?q=](https://api.github.com/search/repositories?q=){query}&sort=updated&order=desc&per_page=25"
+    query = f"topic:agent-skills+stars:%3E%3D{MIN_STARS}+archived:false"
+    search_url = f"https://api.github.com/search/repositories?q={query}&sort=updated&order=desc&per_page=25"
     results = gh_get(search_url).get("items", [])
 
     pack_file = PACKS_DIR / "community-discovered.yaml"

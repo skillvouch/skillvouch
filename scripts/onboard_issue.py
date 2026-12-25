@@ -25,7 +25,7 @@ def main() -> None:
     pack = extract_field(body, "Suggested Domain Pack")
     license_id = extract_field(body, "Upstream License") or "MIT"
 
-    if not repo_url.startswith("[https://github.com/](https://github.com/)"):
+    if not repo_url.startswith("https://github.com/"):
         raise SystemExit(f"Invalid GitHub URL in issue: {repo_url!r}")
 
     if not pack or pack.startswith("other"):
