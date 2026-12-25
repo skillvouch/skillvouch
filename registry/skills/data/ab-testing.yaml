@@ -1,0 +1,19 @@
+schema_version: 1
+id: data/ab-testing
+name: ab-testing
+source:
+  repo: https://github.com/coreyhaines31/marketingskills
+  path: skills/ab-testing
+  commit_sha: 52e78c716af775e50b80f72025413872aa0b09b5
+  tree_sha256: dc813b3a8da28e0cb9a2b2a091225653ac8d9547b47177135b16a5d112974c2c
+license: MIT
+packs:
+- data-engineering
+agents:
+- claude
+- gemini
+- cursor
+- codex
+audit:
+  frontmatter_tokens: 92
+  status: verified

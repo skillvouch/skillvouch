@@ -1,0 +1,19 @@
+schema_version: 1
+id: data/open-code-review-delegate
+name: open-code-review-delegate
+source:
+  repo: https://github.com/alibaba/open-code-review
+  path: plugins/open-code-review/codex/skills/open-code-review-delegate
+  commit_sha: 34f6eda725bd3eb32a703e9f43a393cd2affd764
+  tree_sha256: 81b957e557b05cbbb4b420ae460d03f8654e9e4222896fd8cc43eaf2f6c3e644
+license: Apache-2.0
+packs:
+- data-engineering
+agents:
+- claude
+- gemini
+- cursor
+- codex
+audit:
+  frontmatter_tokens: 202
+  status: verified

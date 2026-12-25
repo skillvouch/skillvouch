@@ -1,0 +1,19 @@
+schema_version: 1
+id: data/open-code-review
+name: open-code-review
+source:
+  repo: https://github.com/alibaba/open-code-review
+  path: plugins/open-code-review/codex/skills/open-code-review
+  commit_sha: 34f6eda725bd3eb32a703e9f43a393cd2affd764
+  tree_sha256: 597ca76b09292b5f846d677c0aef00a7945daaeccdd5decd67be0ddc971e02d3
+license: Apache-2.0
+packs:
+- data-engineering
+agents:
+- claude
+- gemini
+- cursor
+- codex
+audit:
+  frontmatter_tokens: 211
+  status: verified
