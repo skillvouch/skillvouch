@@ -74,15 +74,26 @@ Search verified skills and copy install commands at **[skillvouch.github.io/skil
 ## Verified Domain Packs & Live Stats
 
 <!-- SKILLVOUCH:TABLE:START -->
-_Auto-updated: **2026-12-25 06:57 UTC** | **2** verified skills | **1** domain packs | **74** avg tokens/skill ([Full Audit Report](AUDIT_REPORT.md))_
+_Auto-updated: **2026-12-25 12:58 UTC** | **7** verified skills | **2** domain packs | **117** avg tokens/skill ([Full Audit Report](AUDIT_REPORT.md))_
+
+### `pack/data-engineering` (Data Engineering and Lakehouse)
+Install full pack: `uvx skillvouch install pack/data-engineering --agent agents` | Pack token budget: **668 / 1500**
+
+| Skill ID | Upstream Repo | Pinned SHA | Tokens | License | Install |
+| :--- | :--- | :--- | ---: | :--- | :--- |
+| `data/ab-testing` | [coreyhaines31/marketingskills](https://github.com/coreyhaines31/marketingskills) | `52e78c716a` | 92 | MIT | `uvx skillvouch install data/ab-testing` |
+| `data/ad-creative` | [coreyhaines31/marketingskills](https://github.com/coreyhaines31/marketingskills) | `52e78c716a` | 112 | MIT | `uvx skillvouch install data/ad-creative` |
+| `data/open-code-review-delegate` | [alibaba/open-code-review](https://github.com/alibaba/open-code-review) | `34f6eda725` | 202 | Apache-2.0 | `uvx skillvouch install data/open-code-review-delegate` |
+| `data/open-code-review` | [alibaba/open-code-review](https://github.com/alibaba/open-code-review) | `34f6eda725` | 211 | Apache-2.0 | `uvx skillvouch install data/open-code-review` |
+| `data/skill-inspector` | [NVIDIA/SkillSpector](https://github.com/NVIDIA/SkillSpector) | `c41a67a6e4` | 51 | Apache-2.0 | `uvx skillvouch install data/skill-inspector` |
 
 ### `pack/visual-engineering` (Visual Storytelling and Technical Diagramming)
 Install full pack: `uvx skillvouch install pack/visual-engineering --agent agents` | Pack token budget: **149 / 1500**
 
 | Skill ID | Upstream Repo | Pinned SHA | Tokens | License | Install |
 | :--- | :--- | :--- | ---: | :--- | :--- |
-| `visual/excalidraw-diagram` | [https://github.com/coleam00/excalidraw-diagram-skill](https://github.com/coleam00/excalidraw-diagram-skill) | `8646fcc9f7` | 38 | MIT | `uvx skillvouch install visual/excalidraw-diagram` |
-| `visual/visual-explainer` | [https://github.com/nicobailon/visual-explainer](https://github.com/nicobailon/visual-explainer) | `916b21212e` | 111 | MIT | `uvx skillvouch install visual/visual-explainer` |
+| `visual/excalidraw-diagram` | [coleam00/excalidraw-diagram-skill](https://github.com/coleam00/excalidraw-diagram-skill) | `8646fcc9f7` | 38 | MIT | `uvx skillvouch install visual/excalidraw-diagram` |
+| `visual/visual-explainer` | [nicobailon/visual-explainer](https://github.com/nicobailon/visual-explainer) | `916b21212e` | 111 | MIT | `uvx skillvouch install visual/visual-explainer` |
 <!-- SKILLVOUCH:TABLE:END -->
 
 ---
