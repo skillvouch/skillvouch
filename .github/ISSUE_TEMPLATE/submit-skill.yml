@@ -1,0 +1,49 @@
+name: Submit a Skill
+description: Suggest an open-source SKILL.md repository for SkillVouch (zero local setup required)
+title: "[Skill Submission]: "
+labels: ["skill-submission"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for submitting a skill! SkillVouch only indexes public GitHub repositories with an open-source license and never mirrors third-party code.
+  - type: input
+    id: repo_url
+    attributes:
+      label: Upstream GitHub Repository URL
+      placeholder: [https://github.com/owner/repo](https://github.com/owner/repo)
+    validations:
+      required: true
+  - type: input
+    id: subpath
+    attributes:
+      label: Subpath to SKILL.md folder
+      description: Use "." if SKILL.md is at the repository root.
+      value: "."
+    validations:
+      required: true
+  - type: dropdown
+    id: pack
+    attributes:
+      label: Suggested Domain Pack
+      options:
+        - visual-engineering
+        - data-lakehouse
+        - enterprise-ai-ops
+        - other (specify in notes)
+    validations:
+      required: true
+  - type: input
+    id: license
+    attributes:
+      label: Upstream License
+      placeholder: MIT, Apache-2.0, BSD-3-Clause
+    validations:
+      required: true
+  - type: textarea
+    id: notes
+    attributes:
+      label: Notes / Tested Agents (Optional)
+      placeholder: Which agents did you test this on (Claude Code, Gemini CLI, Cursor, Codex)? Any setup requirements?
+    validations:
+      required: false

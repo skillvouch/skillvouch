@@ -87,10 +87,11 @@ Install full pack: `uvx skillvouch install pack/visual-engineering --agent agent
 
 ---
 
-## How to Submit a Skill (Contributors)
+## How to Onboard Your Skill (Contributors)
 
-SkillVouch is a **pointer-only registry**. Original authors keep 100% ownership, attribution, and GitHub stars.
+SkillVouch is a **pointer-only registry**. Original authors keep 100% ownership, attribution, and GitHub stars. Choose whichever path is easiest for you:
 
+### Path 1: Pull Request (Recommended for Developers)
 1. Fork and clone this repository, then run `vouch pin` on a public GitHub skill repo with an open-source license:
    ```bash
    uv sync
@@ -101,12 +102,15 @@ SkillVouch is a **pointer-only registry**. Original authors keep 100% ownership,
      --out registry/skills/<category>/<skill-name>.yaml
    ```
 2. Add the new skill ID to its pack file under `registry/packs/<pack-name>.yaml`.
-3. Refresh the auto-generated stats and verify everything passes locally:
+3. Refresh the auto-generated stats and verify locally:
    ```bash
    uv run python scripts/update_docs.py
    uv run vouch audit-registry
    ```
-4. Open a Pull Request. The `audit` GitHub Action automatically verifies your pin, hash, security scan, and pack collision rules.
+4. Open a Pull Request. The `audit` GitHub Action verifies your pin, hash, security scan, and pack collision rules automatically.
+
+### Path 2: GitHub Issue (Zero Local Setup)
+Don't want to clone the repo or run the CLI? [Open a Skill Submission Issue](https://github.com/skillvouch/skillvouch/issues/new?template=submit-skill.yml) with the upstream GitHub repo URL, subpath, and license. A maintainer will audit, pin, and onboard it for you.
 
 ---
 

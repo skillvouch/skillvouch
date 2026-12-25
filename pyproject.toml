@@ -1,16 +1,49 @@
 [project]
 name = "skillvouch"
-version = "0.1.0"
-description = "Commit-pinned registry, security auditor, and Domain Packs for AI Agent Skills"
+version = "0.1.1"
+description = "Commit-pinned registry, full-tree security auditor, and collision-tested Domain Packs for AI Agent Skills (SKILL.md)."
 readme = "README.md"
 requires-python = ">=3.11"
-license = { text = "Apache-2.0" }
+license = "Apache-2.0"
+authors = [
+  { name = "SkillVouch Maintainers" }
+]
+keywords = [
+  "agent-skills",
+  "skill-md",
+  "ai-agents",
+  "security-audit",
+  "supply-chain",
+  "claude-code",
+  "gemini-cli",
+  "cursor",
+  "codex",
+  "cli",
+]
+classifiers = [
+  "Development Status :: 3 - Alpha",
+  "Environment :: Console",
+  "Intended Audience :: Developers",
+  "Topic :: Security",
+  "Topic :: Software Development :: Build Tools",
+  "Topic :: Software Development :: Quality Assurance",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
+]
 dependencies = [
   "typer>=0.12.0",
   "pyyaml>=6.0.2",
   "tiktoken>=0.8.0",
   "rich>=13.9.0",
 ]
+
+[project.urls]
+Homepage = "[https://skillvouch.github.io/skillvouch/](https://skillvouch.github.io/skillvouch/)"
+Repository = "[https://github.com/skillvouch/skillvouch](https://github.com/skillvouch/skillvouch)"
+Issues = "[https://github.com/skillvouch/skillvouch/issues](https://github.com/skillvouch/skillvouch/issues)"
+Documentation = "[https://github.com/skillvouch/skillvouch/blob/main/AUDIT_REPORT.md](https://github.com/skillvouch/skillvouch/blob/main/AUDIT_REPORT.md)"
 
 [project.scripts]
 vouch = "skillvouch.cli:app"
