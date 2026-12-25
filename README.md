@@ -74,7 +74,7 @@ Search verified skills and copy install commands at **[skillvouch.github.io/skil
 ## Verified Domain Packs & Live Stats
 
 <!-- SKILLVOUCH:TABLE:START -->
-_Auto-updated: **2026-12-25 06:55 UTC** | **2** verified skills | **1** domain packs | **74** avg tokens/skill ([Full Audit Report](AUDIT_REPORT.md))_
+_Auto-updated: **2026-12-25 06:57 UTC** | **2** verified skills | **1** domain packs | **74** avg tokens/skill ([Full Audit Report](AUDIT_REPORT.md))_
 
 ### `pack/visual-engineering` (Visual Storytelling and Technical Diagramming)
 Install full pack: `uvx skillvouch install pack/visual-engineering --agent agents` | Pack token budget: **149 / 1500**
