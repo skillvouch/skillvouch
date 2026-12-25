@@ -1,0 +1,19 @@
+schema_version: 1
+id: community/rea
+name: rea-analysis-optimization
+source:
+  repo: https://github.com/morluto/rea
+  path: .agents/skills/rea-analysis-optimization
+  commit_sha: 2abeec380ea45b9931e68835f6f01c0a51bf8c23
+  tree_sha256: 52acceea4b71683099dbd6b441075473a8bc3f38d89bf967ea53f66e5f622a9d
+license: MIT
+packs:
+- community-discovered
+agents:
+- claude
+- gemini
+- cursor
+- codex
+audit:
+  frontmatter_tokens: 61
+  status: verified

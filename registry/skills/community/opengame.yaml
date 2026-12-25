@@ -1,0 +1,19 @@
+schema_version: 1
+id: community/opengame
+name: add-byok-provider
+source:
+  repo: https://github.com/nexu-io/opengame
+  path: .agents/skills/add-byok-provider
+  commit_sha: 98a343359d9199d2c5db4f983e22d0f34a43e80f
+  tree_sha256: 2cc7194d6486b168a6d9eecc41508f70ea797e75be1443c3d0cd70f290e784d9
+license: Apache-2.0
+packs:
+- community-discovered
+agents:
+- claude
+- gemini
+- cursor
+- codex
+audit:
+  frontmatter_tokens: 65
+  status: verified

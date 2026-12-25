@@ -74,15 +74,24 @@ Search verified skills and copy install commands at **[skillvouch.github.io/skil
 ## Verified Domain Packs & Live Stats
 
 <!-- SKILLVOUCH:TABLE:START -->
-_Auto-updated: **2026-12-25 06:57 UTC** | **2** verified skills | **1** domain packs | **74** avg tokens/skill ([Full Audit Report](AUDIT_REPORT.md))_
+_Auto-updated: **2026-12-25 09:18 UTC** | **5** verified skills | **2** domain packs | **85** avg tokens/skill ([Full Audit Report](AUDIT_REPORT.md))_
+
+### `pack/community-discovered` (Community Discovered Skills (Auto-Audited))
+Install full pack: `uvx skillvouch install pack/community-discovered --agent agents` | Pack token budget: **274 / 1500**
+
+| Skill ID | Upstream Repo | Pinned SHA | Tokens | License | Install |
+| :--- | :--- | :--- | ---: | :--- | :--- |
+| `community/hyperframes` | [heygen-com/hyperframes](https://github.com/heygen-com/hyperframes) | `4d27f4bc8b` | 148 | Apache-2.0 | `uvx skillvouch install community/hyperframes` |
+| `community/rea` | [morluto/rea](https://github.com/morluto/rea) | `2abeec380e` | 61 | MIT | `uvx skillvouch install community/rea` |
+| `community/opengame` | [nexu-io/opengame](https://github.com/nexu-io/opengame) | `98a343359d` | 65 | Apache-2.0 | `uvx skillvouch install community/opengame` |
 
 ### `pack/visual-engineering` (Visual Storytelling and Technical Diagramming)
 Install full pack: `uvx skillvouch install pack/visual-engineering --agent agents` | Pack token budget: **149 / 1500**
 
 | Skill ID | Upstream Repo | Pinned SHA | Tokens | License | Install |
 | :--- | :--- | :--- | ---: | :--- | :--- |
-| `visual/excalidraw-diagram` | [https://github.com/coleam00/excalidraw-diagram-skill](https://github.com/coleam00/excalidraw-diagram-skill) | `8646fcc9f7` | 38 | MIT | `uvx skillvouch install visual/excalidraw-diagram` |
-| `visual/visual-explainer` | [https://github.com/nicobailon/visual-explainer](https://github.com/nicobailon/visual-explainer) | `916b21212e` | 111 | MIT | `uvx skillvouch install visual/visual-explainer` |
+| `visual/excalidraw-diagram` | [coleam00/excalidraw-diagram-skill](https://github.com/coleam00/excalidraw-diagram-skill) | `8646fcc9f7` | 38 | MIT | `uvx skillvouch install visual/excalidraw-diagram` |
+| `visual/visual-explainer` | [nicobailon/visual-explainer](https://github.com/nicobailon/visual-explainer) | `916b21212e` | 111 | MIT | `uvx skillvouch install visual/visual-explainer` |
 <!-- SKILLVOUCH:TABLE:END -->
 
 ---

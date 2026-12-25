@@ -1,0 +1,19 @@
+schema_version: 1
+id: community/hyperframes
+name: captions-overlay
+source:
+  repo: https://github.com/heygen-com/hyperframes
+  path: .agents/skills/captions-overlay
+  commit_sha: 4d27f4bc8bdea331100f932a2cc1b0f58af90a9c
+  tree_sha256: 105150dcc44faa4da4aa056d434543c4f2402405e8fa809aa15238ce652c7111
+license: Apache-2.0
+packs:
+- community-discovered
+agents:
+- claude
+- gemini
+- cursor
+- codex
+audit:
+  frontmatter_tokens: 148
+  status: verified

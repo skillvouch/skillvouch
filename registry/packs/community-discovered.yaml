@@ -1,0 +1,8 @@
+schema_version: 1
+id: community-discovered
+title: Community Discovered Skills (Auto-Audited)
+token_cap: 1500
+skills:
+- community/hyperframes
+- community/rea
+- community/opengame
