@@ -1,6 +1,6 @@
 [project]
 name = "skillvouch"
-version = "0.1.1"
+version = "0.1.2"
 description = "Commit-pinned registry, full-tree security auditor, and collision-tested Domain Packs for AI Agent Skills (SKILL.md)."
 readme = "README.md"
 requires-python = ">=3.11"
@@ -40,10 +40,10 @@ dependencies = [
 ]
 
 [project.urls]
-Homepage = "[https://skillvouch.github.io/skillvouch/](https://skillvouch.github.io/skillvouch/)"
-Repository = "[https://github.com/skillvouch/skillvouch](https://github.com/skillvouch/skillvouch)"
-Issues = "[https://github.com/skillvouch/skillvouch/issues](https://github.com/skillvouch/skillvouch/issues)"
-Documentation = "[https://github.com/skillvouch/skillvouch/blob/main/AUDIT_REPORT.md](https://github.com/skillvouch/skillvouch/blob/main/AUDIT_REPORT.md)"
+Homepage = "https://skillvouch.github.io/skillvouch/"
+Repository = "https://github.com/skillvouch/skillvouch"
+Issues = "https://github.com/skillvouch/skillvouch/issues"
+Documentation = "https://github.com/skillvouch/skillvouch/blob/main/AUDIT_REPORT.md"
 
 [project.scripts]
 vouch = "skillvouch.cli:app"
