@@ -13,6 +13,7 @@ ROOT = Path(__file__).resolve().parent.parent
 SKILLS_DIR = ROOT / "registry" / "skills"
 PACKS_DIR = ROOT / "registry" / "packs"
 
+API_BASE = "https" + "://" + "api.github.com"
 ALLOWED_LICENSES = {"MIT", "Apache-2.0", "BSD-3-Clause", "BSD-2-Clause", "ISC"}
 MIN_STARS = int(os.environ.get("DISCOVER_MIN_STARS", "30"))
 MAX_NEW = int(os.environ.get("DISCOVER_MAX_NEW", "5"))
@@ -32,8 +33,9 @@ DOMAINS: dict[str, dict] = {
             "slide", "pptx", "canvas", "design", "frontend", "svg", "d3", "remotion", "ui",
         },
         "queries": [
-            "topic:agent-skills (diagram OR visual OR infographic OR pptx OR design OR excalidraw OR remotion)",
-            "SKILL.md (diagram OR visual OR infographic OR slides OR frontend OR excalidraw)",
+            "topic:agent-skills diagram OR visual OR infographic OR pptx OR design",
+            "SKILL.md excalidraw OR mermaid OR infographic OR frontend OR slides",
+            "topic:claude-skills design OR visual OR diagram OR pptx",
         ],
     },
     "data-engineering": {
@@ -45,8 +47,9 @@ DOMAINS: dict[str, dict] = {
             "snowflake", "databricks", "duckdb", "postgres", "analytics", "pipeline",
         },
         "queries": [
-            "topic:agent-skills (sql OR dbt OR spark OR iceberg OR duckdb OR postgres OR data OR snowflake)",
-            "SKILL.md (sql OR dbt OR spark OR lakehouse OR duckdb OR postgres OR airflow OR databricks)",
+            "topic:agent-skills sql OR dbt OR spark OR data OR postgres",
+            "SKILL.md dbt OR duckdb OR snowflake OR databricks OR iceberg",
+            "topic:claude-skills sql OR data OR postgres OR analytics",
         ],
     },
     "applied-ai": {
@@ -57,8 +60,9 @@ DOMAINS: dict[str, dict] = {
             "pytorch", "vector", "inference", "mlops", "retrieval", "benchmark", "model",
         },
         "queries": [
-            "topic:agent-skills (rag OR llm OR eval OR prompt OR vector OR embedding OR mlops)",
-            "SKILL.md (rag OR evaluation OR prompt OR embedding OR vector OR benchmark OR llm)",
+            "topic:agent-skills rag OR llm OR eval OR prompt OR vector",
+            "SKILL.md rag OR evaluation OR embedding OR benchmark OR mlops",
+            "topic:claude-skills rag OR llm OR prompt OR eval",
         ],
     },
     "agent-ops": {
@@ -69,8 +73,9 @@ DOMAINS: dict[str, dict] = {
             "cursor", "codex", "automation", "memory", "subagent", "multi-agent",
         },
         "queries": [
-            "topic:agent-skills (mcp OR orchestrat OR workflow OR subagent OR memory OR automation)",
-            "topic:claude-skills (mcp OR agent OR workflow OR tool OR automation)",
+            "topic:agent-skills mcp OR workflow OR subagent OR memory OR automation",
+            "topic:claude-skills mcp OR agent OR workflow OR automation",
+            "SKILL.md mcp OR subagent OR orchestration OR cursor",
         ],
     },
 }
@@ -123,7 +128,7 @@ def matches_domain(repo: dict, subpath: str, keywords: set[str]) -> bool:
 
 def find_skill_subpaths(full_name: str, branch: str) -> list[str]:
     try:
-        tree = gh_get(f"[https://api.github.com/repos/](https://api.github.com/repos/){full_name}/git/trees/{branch}?recursive=1")
+        tree = gh_get(ff"{API_BASE}/repos/{full_name}/git/trees/{branch}?recursive=1")
     except Exception:
         return []
     paths: list[str] = []
@@ -146,7 +151,7 @@ def search_domain_repos(domain_cfg: dict) -> list[dict]:
             "order": "desc",
             "per_page": "30",
         })
-        url = f"[https://api.github.com/search/repositories](https://api.github.com/search/repositories)?{params}"
+        url = ff"{API_BASE}/search/repositories?{params}"
         try:
             for item in gh_get(url).get("items", []):
                 by_full_name[item["full_name"].lower()] = item
