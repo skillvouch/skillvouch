@@ -3,5 +3,10 @@ id: visual-engineering
 title: Visual Storytelling and Technical Diagramming
 token_cap: 1500
 skills:
-  - visual/excalidraw-diagram
-  - visual/visual-explainer
+- visual/excalidraw-diagram
+- visual/visual-explainer
+- visual/impeccable
+- visual/archify-review
+- visual/archify-tuning
+- visual/sample-plugin
+- visual/diagram-design

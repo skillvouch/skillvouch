@@ -1,0 +1,19 @@
+schema_version: 1
+id: visual/archify-tuning
+name: archify-tuning
+source:
+  repo: https://github.com/tt-a1i/archify
+  path: .agents/skills/archify-tuning
+  commit_sha: 4bf3d33a43a7f95e8c0af6c6194eafda4fcc8c87
+  tree_sha256: 75ef196ff5f9327d58de13a2afa34d8039873873cf2237ac048c76cbeb915ad9
+license: Apache-2.0
+packs:
+- visual-engineering
+agents:
+- claude
+- gemini
+- cursor
+- codex
+audit:
+  frontmatter_tokens: 59
+  status: verified

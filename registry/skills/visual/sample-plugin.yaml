@@ -1,0 +1,19 @@
+schema_version: 1
+id: visual/sample-plugin
+name: sample-plugin
+source:
+  repo: https://github.com/nexu-io/open-design
+  path: apps/daemon/tests/fixtures/plugin-fixtures/sample-plugin
+  commit_sha: 84b2d940fc30b01360c2adf65c799c6c674f4d32
+  tree_sha256: 5f1527801a2b8ff604b48e49df459c8f123df223d8235e3dcee6b0bbd05bac23
+license: Apache-2.0
+packs:
+- visual-engineering
+agents:
+- claude
+- gemini
+- cursor
+- codex
+audit:
+  frontmatter_tokens: 47
+  status: verified
