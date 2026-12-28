@@ -1,0 +1,19 @@
+schema_version: 1
+id: ai/ponytail-debt
+name: ponytail-debt
+source:
+  repo: https://github.com/DietrichGebert/ponytail
+  path: .openclaw/skills/ponytail-debt
+  commit_sha: c01848810e995f356b91dfcf5d1d24fa8c5dda67
+  tree_sha256: 1c15b8016a34b2cf2495f98ec1c3e02978bff3319cbd662be32c00da373de2f4
+license: MIT
+packs:
+- applied-ai
+agents:
+- claude
+- gemini
+- cursor
+- codex
+audit:
+  frontmatter_tokens: 54
+  status: verified
