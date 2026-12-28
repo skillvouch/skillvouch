@@ -1,0 +1,19 @@
+schema_version: 1
+id: agent/claude-mem-core
+name: claude-mem-core
+source:
+  repo: https://github.com/thedotmack/claude-mem
+  path: .claude/skills/claude-mem-core
+  commit_sha: 02d77d0ce08176d6c09f42370fe3915248c3cba1
+  tree_sha256: d7906232239603750b745ca255df92ebbdd66c3e404bc9bcefc1e2225a50f2bd
+license: Apache-2.0
+packs:
+- agent-ops
+agents:
+- claude
+- gemini
+- cursor
+- codex
+audit:
+  frontmatter_tokens: 99
+  status: verified

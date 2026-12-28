@@ -1,0 +1,10 @@
+schema_version: 1
+id: agent-ops
+title: AI Agent Orchestration and Tooling
+token_cap: 1500
+skills:
+- agent/rea-analysis-optimization
+- agent/rea-artifact-format
+- agent/add-product-e2e-eval
+- agent/add-runner-eval
+- agent/claude-mem-core

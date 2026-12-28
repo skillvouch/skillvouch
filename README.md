@@ -74,15 +74,26 @@ Search verified skills and copy install commands at **[skillvouch.github.io/skil
 ## Verified Domain Packs & Live Stats
 
 <!-- SKILLVOUCH:TABLE:START -->
-_Auto-updated: **2026-12-25 06:57 UTC** | **2** verified skills | **1** domain packs | **74** avg tokens/skill ([Full Audit Report](AUDIT_REPORT.md))_
+_Auto-updated: **2026-12-28 18:05 UTC** | **7** verified skills | **2** domain packs | **61** avg tokens/skill ([Full Audit Report](AUDIT_REPORT.md))_
+
+### `pack/agent-ops` (AI Agent Orchestration and Tooling)
+Install full pack: `uvx skillvouch install pack/agent-ops --agent agents` | Pack token budget: **280 / 1500**
+
+| Skill ID | Upstream Repo | Pinned SHA | Tokens | License | Install |
+| :--- | :--- | :--- | ---: | :--- | :--- |
+| `agent/rea-analysis-optimization` | [morluto/rea](https://github.com/morluto/rea) | `3d262b121b` | 61 | MIT | `uvx skillvouch install agent/rea-analysis-optimization` |
+| `agent/rea-artifact-format` | [morluto/rea](https://github.com/morluto/rea) | `3d262b121b` | 46 | MIT | `uvx skillvouch install agent/rea-artifact-format` |
+| `agent/add-product-e2e-eval` | [paperclipai/paperclip](https://github.com/paperclipai/paperclip) | `1a657e8a46` | 40 | MIT | `uvx skillvouch install agent/add-product-e2e-eval` |
+| `agent/add-runner-eval` | [paperclipai/paperclip](https://github.com/paperclipai/paperclip) | `1a657e8a46` | 34 | MIT | `uvx skillvouch install agent/add-runner-eval` |
+| `agent/claude-mem-core` | [thedotmack/claude-mem](https://github.com/thedotmack/claude-mem) | `02d77d0ce0` | 99 | Apache-2.0 | `uvx skillvouch install agent/claude-mem-core` |
 
 ### `pack/visual-engineering` (Visual Storytelling and Technical Diagramming)
 Install full pack: `uvx skillvouch install pack/visual-engineering --agent agents` | Pack token budget: **149 / 1500**
 
 | Skill ID | Upstream Repo | Pinned SHA | Tokens | License | Install |
 | :--- | :--- | :--- | ---: | :--- | :--- |
-| `visual/excalidraw-diagram` | [https://github.com/coleam00/excalidraw-diagram-skill](https://github.com/coleam00/excalidraw-diagram-skill) | `8646fcc9f7` | 38 | MIT | `uvx skillvouch install visual/excalidraw-diagram` |
-| `visual/visual-explainer` | [https://github.com/nicobailon/visual-explainer](https://github.com/nicobailon/visual-explainer) | `916b21212e` | 111 | MIT | `uvx skillvouch install visual/visual-explainer` |
+| `visual/excalidraw-diagram` | [coleam00/excalidraw-diagram-skill](https://github.com/coleam00/excalidraw-diagram-skill) | `8646fcc9f7` | 38 | MIT | `uvx skillvouch install visual/excalidraw-diagram` |
+| `visual/visual-explainer` | [nicobailon/visual-explainer](https://github.com/nicobailon/visual-explainer) | `916b21212e` | 111 | MIT | `uvx skillvouch install visual/visual-explainer` |
 <!-- SKILLVOUCH:TABLE:END -->
 
 ---

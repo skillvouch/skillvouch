@@ -1,0 +1,19 @@
+schema_version: 1
+id: agent/rea-artifact-format
+name: rea-artifact-format
+source:
+  repo: https://github.com/morluto/rea
+  path: .agents/skills/rea-artifact-format
+  commit_sha: 3d262b121b017410a906bcea150675a1ca889737
+  tree_sha256: 1c0b7a3c1a79a97a607096ee005298b6b9e8f1eda7fb32251fcd0f3a66a4de21
+license: MIT
+packs:
+- agent-ops
+agents:
+- claude
+- gemini
+- cursor
+- codex
+audit:
+  frontmatter_tokens: 46
+  status: verified
