@@ -74,15 +74,20 @@ Search verified skills and copy install commands at **[skillvouch.github.io/skil
 ## Verified Domain Packs & Live Stats
 
 <!-- SKILLVOUCH:TABLE:START -->
-_Auto-updated: **2026-12-25 06:57 UTC** | **2** verified skills | **1** domain packs | **74** avg tokens/skill ([Full Audit Report](AUDIT_REPORT.md))_
+_Auto-updated: **2026-12-28 18:04 UTC** | **7** verified skills | **1** domain packs | **107** avg tokens/skill ([Full Audit Report](AUDIT_REPORT.md))_
 
 ### `pack/visual-engineering` (Visual Storytelling and Technical Diagramming)
-Install full pack: `uvx skillvouch install pack/visual-engineering --agent agents` | Pack token budget: **149 / 1500**
+Install full pack: `uvx skillvouch install pack/visual-engineering --agent agents` | Pack token budget: **750 / 1500**
 
 | Skill ID | Upstream Repo | Pinned SHA | Tokens | License | Install |
 | :--- | :--- | :--- | ---: | :--- | :--- |
-| `visual/excalidraw-diagram` | [https://github.com/coleam00/excalidraw-diagram-skill](https://github.com/coleam00/excalidraw-diagram-skill) | `8646fcc9f7` | 38 | MIT | `uvx skillvouch install visual/excalidraw-diagram` |
-| `visual/visual-explainer` | [https://github.com/nicobailon/visual-explainer](https://github.com/nicobailon/visual-explainer) | `916b21212e` | 111 | MIT | `uvx skillvouch install visual/visual-explainer` |
+| `visual/excalidraw-diagram` | [coleam00/excalidraw-diagram-skill](https://github.com/coleam00/excalidraw-diagram-skill) | `8646fcc9f7` | 38 | MIT | `uvx skillvouch install visual/excalidraw-diagram` |
+| `visual/visual-explainer` | [nicobailon/visual-explainer](https://github.com/nicobailon/visual-explainer) | `916b21212e` | 111 | MIT | `uvx skillvouch install visual/visual-explainer` |
+| `visual/impeccable` | [pbakaus/impeccable](https://github.com/pbakaus/impeccable) | `5b8a57f563` | 178 | Apache-2.0 | `uvx skillvouch install visual/impeccable` |
+| `visual/archify-review` | [tt-a1i/archify](https://github.com/tt-a1i/archify) | `4bf3d33a43` | 52 | Apache-2.0 | `uvx skillvouch install visual/archify-review` |
+| `visual/archify-tuning` | [tt-a1i/archify](https://github.com/tt-a1i/archify) | `4bf3d33a43` | 59 | Apache-2.0 | `uvx skillvouch install visual/archify-tuning` |
+| `visual/sample-plugin` | [nexu-io/open-design](https://github.com/nexu-io/open-design) | `84b2d940fc` | 47 | Apache-2.0 | `uvx skillvouch install visual/sample-plugin` |
+| `visual/diagram-design` | [cathrynlavery/diagram-design](https://github.com/cathrynlavery/diagram-design) | `b6c3043e7f` | 265 | MIT | `uvx skillvouch install visual/diagram-design` |
 <!-- SKILLVOUCH:TABLE:END -->
 
 ---

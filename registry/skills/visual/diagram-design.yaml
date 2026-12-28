@@ -1,0 +1,19 @@
+schema_version: 1
+id: visual/diagram-design
+name: diagram-design
+source:
+  repo: https://github.com/cathrynlavery/diagram-design
+  path: skills/diagram-design
+  commit_sha: b6c3043e7fc03148529d733f95bb4bf38bacdede
+  tree_sha256: 9b0116fa4e05af734b447e9840be9923caa0ea496e3a537d45ab92a034a15fe7
+license: MIT
+packs:
+- visual-engineering
+agents:
+- claude
+- gemini
+- cursor
+- codex
+audit:
+  frontmatter_tokens: 265
+  status: verified
