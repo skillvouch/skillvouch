@@ -1,0 +1,19 @@
+schema_version: 1
+id: data/skill-inspector
+name: skill-inspector
+source:
+  repo: https://github.com/NVIDIA/SkillSpector
+  path: skills/skill-inspector
+  commit_sha: 94770978f4a3d2301cc5aced8063e926f143a0b7
+  tree_sha256: 8de7451456b1390684085bbca0313f00b2985ca73c277dfdbe401a402f80b3e7
+license: Apache-2.0
+packs:
+- data-engineering
+agents:
+- claude
+- gemini
+- cursor
+- codex
+audit:
+  frontmatter_tokens: 51
+  status: verified

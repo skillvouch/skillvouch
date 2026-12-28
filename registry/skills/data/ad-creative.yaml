@@ -1,0 +1,19 @@
+schema_version: 1
+id: data/ad-creative
+name: ad-creative
+source:
+  repo: https://github.com/coreyhaines31/marketingskills
+  path: skills/ad-creative
+  commit_sha: 52e78c716af775e50b80f72025413872aa0b09b5
+  tree_sha256: e2d4fcf4fbc5e74869d3647057fba353e94060ea80aadb4d75578077d6c4f869
+license: MIT
+packs:
+- data-engineering
+agents:
+- claude
+- gemini
+- cursor
+- codex
+audit:
+  frontmatter_tokens: 112
+  status: verified
