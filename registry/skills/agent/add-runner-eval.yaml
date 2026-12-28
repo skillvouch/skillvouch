@@ -1,0 +1,19 @@
+schema_version: 1
+id: agent/add-runner-eval
+name: add-runner-eval
+source:
+  repo: https://github.com/paperclipai/paperclip
+  path: .agents/skills/add-runner-eval
+  commit_sha: 1a657e8a46b065c9bd226f92ec2e4a9674eb67fd
+  tree_sha256: 6df06435b8efebf8045ddb8df25b35797b2b01539fb74024bb1c216fae02b4c0
+license: MIT
+packs:
+- agent-ops
+agents:
+- claude
+- gemini
+- cursor
+- codex
+audit:
+  frontmatter_tokens: 34
+  status: verified
