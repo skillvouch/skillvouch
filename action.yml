@@ -1,0 +1,72 @@
+name: "SkillVouch Security Audit"
+description: "Audit AI Agent Skills (SKILL.md) for prompt injections, supply-chain risks, and context token bloat with SARIF and job summary output."
+branding:
+  icon: "shield"
+  color: "green"
+
+inputs:
+  path:
+    description: "Path to the skill directory containing SKILL.md"
+    required: false
+    default: "."
+  fail-on:
+    description: "Minimum severity to fail the workflow (CRITICAL, HIGH, MEDIUM, LOW)"
+    required: false
+    default: "HIGH"
+  sarif-file:
+    description: "Optional output path for SARIF 2.1.0 report (for GitHub Code Scanning)"
+    required: false
+    default: ""
+  version:
+    description: "SkillVouch package spec to run via uvx (e.g. skillvouch or skillvouch==0.2.0)"
+    required: false
+    default: "skillvouch"
+
+outputs:
+  grade:
+    description: "Computed security grade (A+ through F)"
+    value: ${{ steps.audit.outputs.grade }}
+  score:
+    description: "Numeric security score (0-100)"
+    value: ${{ steps.audit.outputs.score }}
+  frontmatter-tokens:
+    description: "Frontmatter token count loaded on every prompt"
+    value: ${{ steps.audit.outputs.frontmatter_tokens }}
+
+runs:
+  using: "composite"
+  steps:
+    - name: Set up uv
+      uses: astral-sh/setup-uv@v5
+
+    - name: Run SkillVouch Audit
+      id: audit
+      shell: bash
+      env:
+        SKILL_PATH: ${{ inputs.path }}
+        FAIL_ON: ${{ inputs.fail-on }}
+        SARIF_FILE: ${{ inputs.sarif-file }}
+        PKG_SPEC: ${{ inputs.version }}
+      run: |
+        set +e
+        uvx "$PKG_SPEC" audit "$SKILL_PATH" --format json --output /tmp/skillvouch-report.json --fail-on "$FAIL_ON"
+        AUDIT_EXIT=$?
+        set -e
+
+        uvx "$PKG_SPEC" audit "$SKILL_PATH" --format markdown --fail-on CRITICAL >> "$GITHUB_STEP_SUMMARY" || true
+
+        if [ -n "$SARIF_FILE" ]; then
+          uvx "$PKG_SPEC" audit "$SKILL_PATH" --format sarif --output "$SARIF_FILE" --fail-on CRITICAL || true
+        fi
+
+        if [ -f /tmp/skillvouch-report.json ]; then
+          python3 - <<'PY' >> "$GITHUB_OUTPUT"
+        import json
+        data = json.load(open("/tmp/skillvouch-report.json", encoding="utf-8"))
+        print(f"grade={data.get('grade', 'F')}")
+        print(f"score={data.get('score', 0)}")
+        print(f"frontmatter_tokens={data.get('frontmatter_tokens', 0)}")
+        PY
+        fi
+
+        exit "$AUDIT_EXIT"
